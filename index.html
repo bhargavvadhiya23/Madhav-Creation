@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhav Creation - Handmade</title>
+    <!-- Nike Design System Fallback Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="primary-nav">
+        <div class="nav-container">
+            <div class="logo">Madhav Creation</div>
+            <nav class="center-nav">
+                <a href="#" class="active">New & Featured</a>
+                <a href="#" class="upcoming-link">Pottery</a>
+                <a href="#" class="upcoming-link">Textiles</a>
+                <a href="#" class="upcoming-link">Decor</a>
+            </nav>
+            <div class="right-cluster">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="campaign-tile">
+            <div class="campaign-image" style="background-image: url('images/hero.jpg');">
+                <div class="campaign-content">
+                    <h1 class="display-campaign">THE ARTISAN<br>COLLECTION</h1>
+                    <button class="button-outline-on-image" id="shopNowBtn">Shop Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section">
+            <h2 class="heading-xl">FEATURED CRAFTS</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be injected here via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p class="utility-xs">© 2026 Madhav Creation. All handmade with love.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay & Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Bag</h2>
+            <button class="button-icon-circular" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotalValue">₹0</span>
+            </div>
+            <button class="button-primary" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModalOverlay">
+        <div class="modal" id="checkoutModal">
+            <button class="button-icon-circular close-modal" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="heading-lg">Complete Your Order</h2>
+            <p class="modal-subtitle">We will redirect you to WhatsApp to confirm your order.</p>
+            <form id="checkoutForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required placeholder="e.g. Rahul Kumar">
+                    </div>
+                    <div class="form-group">
+                        <label for="mobileNo">Mobile Number</label>
+                        <input type="tel" id="mobileNo" required placeholder="10-digit number" pattern="[0-9]{10}" title="Please enter 10 digit mobile number" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="street">Street / House No.</label>
+                    <input type="text" id="street" required placeholder="Flat No, Building, Street Area">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City / Village</label>
+                        <input type="text" id="city" required placeholder="e.g. Surat">
+                    </div>
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <input type="text" id="district" required placeholder="e.g. Surat">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" required placeholder="e.g. Gujarat">
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" required placeholder="6-digit PIN" pattern="[0-9]{6}" title="Please enter 6 digit Pincode" maxlength="6" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                </div>
+
+                <button type="submit" class="button-primary confirm-order-btn">Confirm on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
